@@ -13,8 +13,8 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://devclash.vercel.app',              // ✅ your frontend domain
-  'https://www.devclash.vercel.app'           // optional (www version)
+  'https://code-warrior-sandeep-devclash.vercel.app/',              // ✅ your frontend domain
+  // 'https://www.devclash.vercel.app'           // optional (www version)
 ];
 
 app.use(cors({
