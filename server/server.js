@@ -9,50 +9,83 @@ const contactRoutes = require('./routes/contactRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
+// ✅ Allowed origins (add your frontend domain here)
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'https://your-frontend-domain.vercel.app' // 🔥 replace after deployment
+];
+
+// ✅ CORS Middleware (production ready)
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('CORS not allowed'));
+    }
+  },
   methods: ['GET', 'POST'],
   credentials: true
 }));
+
+// ✅ Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
+// ✅ Root route (for Railway browser check)
+app.get('/', (req, res) => {
+  res.send('🚀 DEVCLASH API is LIVE');
+});
+
+// ✅ Routes
 app.use('/api', participantRoutes);
 app.use('/api', contactRoutes);
 
-// Health check
+// ✅ Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'DEVCLASH API is running 🚀' });
-});
-
-// 404 handler
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: 'Route not found' });
-});
-
-// Global error handler
-app.use((err, req, res, next) => {
-  console.error('Unhandled error:', err);
-  res.status(500).json({
-    success: false,
-    message: 'Something went wrong on the server.'
+  res.json({
+    status: 'ok',
+    message: 'DEVCLASH API is running 🚀'
   });
 });
 
-// Start server
+// ✅ 404 handler
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found'
+  });
+});
+
+// ✅ Global error handler
+app.use((err, req, res, next) => {
+  console.error('❌ Error:', err.message);
+  res.status(500).json({
+    success: false,
+    message: err.message || 'Something went wrong'
+  });
+});
+
+// ✅ Handle unhandled promise rejections
+process.on('unhandledRejection', (err) => {
+  console.error('❌ Unhandled Rejection:', err);
+});
+
+// ✅ Start server
 async function startServer() {
   try {
     await initializeDatabase();
+
     app.listen(PORT, () => {
-      console.log(`🚀 DEVCLASH Server running on http://localhost:${PORT}`);
-      console.log(`📡 API endpoints:`);
-      console.log(`   POST /api/register    - Register participant`);
-      console.log(`   POST /api/contact     - Submit contact message`);
-      console.log(`   GET  /api/participants - List all participants`);
-      console.log(`   GET  /api/contacts    - List all messages`);
+      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(`📡 API Endpoints:`);
+      console.log(`   POST /api/register`);
+      console.log(`   POST /api/contact`);
+      console.log(`   GET  /api/participants`);
+      console.log(`   GET  /api/contacts`);
     });
+
   } catch (error) {
     console.error('❌ Failed to start server:', error);
     process.exit(1);
