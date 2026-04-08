@@ -9,23 +9,23 @@ const contactRoutes = require('./routes/contactRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// ✅ Allowed origins (add your frontend domain here)
+// ✅ Allowed Origins (NO trailing slash)
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://code-warrior-sandeep-devclash.vercel.app/',              // ✅ your frontend domain
-  // 'https://www.devclash.vercel.app'           // optional (www version)
+  'https://code-warrior-sandeep-devclash.vercel.app'
 ];
 
+// ✅ SINGLE CORS middleware (fixed)
 app.use(cors({
   origin: function (origin, callback) {
-    // allow requests with no origin (like mobile apps / Postman)
+    // allow Postman / server-to-server
     if (!origin) return callback(null, true);
 
     if (allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      console.error("❌ CORS blocked:", origin);
+      console.log("❌ CORS blocked:", origin);
       callback(new Error("Not allowed by CORS"));
     }
   },
@@ -33,29 +33,16 @@ app.use(cors({
   credentials: true
 }));
 
-// ✅ CORS Middleware (production ready)
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('CORS not allowed'));
-    }
-  },
-  methods: ['GET', 'POST'],
-  credentials: true
-}));
-
 // ✅ Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ✅ Root route (for Railway browser check)
+// ✅ Root route (check server live)
 app.get('/', (req, res) => {
   res.send('🚀 DEVCLASH API is LIVE');
 });
 
-// ✅ Routes
+// ✅ API Routes
 app.use('/api', participantRoutes);
 app.use('/api', contactRoutes);
 
