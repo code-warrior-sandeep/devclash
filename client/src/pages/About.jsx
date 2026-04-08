@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { HiAcademicCap, HiStar, HiShieldCheck } from "react-icons/hi";
 
-// 🔹 IMPORT IMAGES
+// ✅ FIXED IMAGE IMPORTS
 import sandeepImg from "../assets/images/sandeep.jpg";
 import ankitImg from "../assets/images/ankit.jpg";
 import akashImg from "../assets/images/akash.jpg";
@@ -9,11 +9,11 @@ import ayanImg from "../assets/images/ayan.jpeg";
 import sahilImg from "../assets/images/sahil.jpeg";
 import avinashImg from "../assets/images/avinash.jpg";
 import rajanImg from "../assets/images/rajan.jpeg";
-import sandeepCHImg from "../assets/images/sandeepCH.jpeg";
+import sandeepCHImg from "../assets/images/sandeepch.jpeg"; // 🔥 FIXED
 import munishImg from "../assets/images/munish.jpeg";
 import upendraImg from "../assets/images/upendranathtripathi.jpeg";
 
-// 🔹 Avatar (PERFECT IMAGE FIT)
+// 🔹 Avatar
 function Avatar({ name, image }) {
   if (image) {
     return (
@@ -21,7 +21,7 @@ function Avatar({ name, image }) {
         <img
           src={image}
           alt={name}
-          className="w-full h-full object-cover object-top transition duration-300 hover:scale-105"
+          className="w-full h-full object-cover object-top hover:scale-105 transition"
         />
       </div>
     );
@@ -35,23 +35,21 @@ function Avatar({ name, image }) {
     .slice(0, 2);
 
   return (
-    <div className="w-full aspect-[4/3] rounded-xl bg-blue-500 text-white flex items-center justify-center text-3xl font-bold mb-4">
+    <div className="w-full aspect-[4/3] bg-blue-500 text-white flex items-center justify-center text-3xl font-bold rounded-xl mb-4">
       {initials}
     </div>
   );
 }
 
-// 🔹 CARD (PREMIUM NO BORDER)
+// 🔹 Card
 function PersonCard({ name, role, image }) {
   return (
     <motion.div
-      whileHover={{ y: -6 }}
-      className="bg-white rounded-2xl p-4 text-center 
-      shadow-sm hover:shadow-xl transition duration-300"
+      whileHover={{ y: -5 }}
+      className="bg-white p-4 rounded-2xl text-center shadow hover:shadow-lg transition"
     >
       <Avatar name={name} image={image} />
-
-      <h4 className="text-md font-semibold text-gray-900">{name}</h4>
+      <h4 className="font-semibold text-gray-900">{name}</h4>
       <p className="text-sm text-gray-500">{role}</p>
     </motion.div>
   );
@@ -61,15 +59,13 @@ function PersonCard({ name, role, image }) {
 function SectionTitle({ icon: Icon, title }) {
   return (
     <div className="text-center mb-12">
-      <div className="flex justify-center mb-3 text-blue-600">
-        <Icon size={30} />
-      </div>
+      <Icon className="mx-auto text-blue-600 mb-2" size={30} />
       <h2 className="text-3xl font-bold text-gray-900">{title}</h2>
     </div>
   );
 }
 
-// 🔹 DATA
+// 🔹 Data
 const organizers = [
   { name: "Sandeep Singh", role: "Event Coordinator", image: sandeepImg },
   { name: "Ankit Kumar", role: "Event Coordinator", image: ankitImg },
@@ -85,76 +81,64 @@ const supervisors = [
   { name: "Dr Munish Saran", role: "Faculty Mentor", image: munishImg },
 ];
 
-// 🔹 MAIN
+// 🔹 Main Component
 export default function About() {
   return (
     <div className="min-h-screen bg-gray-50 pt-20 pb-16 px-4">
       <div className="max-w-7xl mx-auto">
 
-        {/* 🔥 HEADER */}
+        {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            About DEVCLASH 🚀
-          </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+          <h1 className="text-4xl font-bold mb-4">About DEVCLASH 🚀</h1>
+          <p className="text-gray-600">
             A platform to innovate, compete and build real-world solutions.
           </p>
         </div>
 
-        {/* 🔥 HOD */}
+        {/* HOD */}
         <section className="mb-24">
           <SectionTitle icon={HiAcademicCap} title="Head of Department" />
 
-          <div className="bg-white rounded-3xl shadow-xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-10">
+          <div className="bg-white rounded-3xl shadow-xl p-8 flex flex-col md:flex-row items-center gap-8">
+            <img
+              src={upendraImg}
+              alt="HOD"
+              className="w-64 h-72 object-cover rounded-xl"
+            />
 
-            {/* LEFT IMAGE */}
-            <div className="w-full md:w-1/3 flex justify-center">
-              <img
-                src={upendraImg}
-                alt="Dr Upendra Nath Tripathi"
-                className="w-64 md:w-full h-72 md:h-80 object-cover object-top rounded-2xl shadow-md"
-              />
-            </div>
-
-            {/* RIGHT CONTENT */}
-            <div className="w-full md:w-2/3 text-center md:text-left">
-              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+            <div>
+              <h3 className="text-2xl font-bold">
                 Dr Upendra Nath Tripathi
               </h3>
-
-              <p className="text-blue-600 font-medium mb-4">
-                HOD of Computer Science Department, Deen Dayal Upadhyaya University, Gorakhpur
+              <p className="text-blue-600 mb-3">
+                HOD, Computer Science Department
               </p>
-
-              <p className="text-gray-600 leading-relaxed text-md">
-                Leading the department with excellence and innovation, guiding students
-                towards impactful careers in technology and research. His vision and
-                leadership inspire a culture of learning, creativity, and real-world
-                problem solving.
+              <p className="text-gray-600">
+                Inspiring innovation and guiding students toward excellence in
+                technology and research.
               </p>
             </div>
-
           </div>
         </section>
 
-        {/* 🔥 SUPERVISION */}
+        {/* Supervision */}
         <section className="mb-20">
           <SectionTitle icon={HiShieldCheck} title="Under Supervision" />
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {supervisors.map((person) => (
-              <PersonCard key={person.name} {...person} />
+            {supervisors.map((p) => (
+              <PersonCard key={p.name} {...p} />
             ))}
           </div>
         </section>
 
-        {/* 🔥 ORGANIZERS */}
+        {/* Organizers */}
         <section>
           <SectionTitle icon={HiStar} title="Organized By" />
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
-            {organizers.map((person) => (
-              <PersonCard key={person.name} {...person} />
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+            {organizers.map((p) => (
+              <PersonCard key={p.name} {...p} />
             ))}
           </div>
         </section>
