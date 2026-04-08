@@ -1,34 +1,14 @@
-const mysql = require('mysql2/promise');
-require('dotenv').config();
-
-const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 3306,
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'devclash_db',
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0
-});
-
 async function initializeDatabase() {
-  // Create a connection WITHOUT specifying a database first
-  const tempConnection = await mysql.createConnection({
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 3306,
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || ''
+  const connection = await mysql.createConnection({
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
   });
 
-  const dbName = process.env.DB_NAME || 'devclash_db';
-
-  // Create database if it doesn't exist
-  await tempConnection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\``);
-  await tempConnection.query(`USE \`${dbName}\``);
-
-  // Create participants table
-  await tempConnection.query(`
+  // Participants table
+  await connection.query(`
     CREATE TABLE IF NOT EXISTS participants (
       id INT AUTO_INCREMENT PRIMARY KEY,
       name VARCHAR(255) NOT NULL,
@@ -42,8 +22,8 @@ async function initializeDatabase() {
     )
   `);
 
-  // Create contacts table
-  await tempConnection.query(`
+  // Contacts table
+  await connection.query(`
     CREATE TABLE IF NOT EXISTS contacts (
       id INT AUTO_INCREMENT PRIMARY KEY,
       name VARCHAR(255) NOT NULL,
@@ -53,8 +33,6 @@ async function initializeDatabase() {
     )
   `);
 
-  await tempConnection.end();
-  console.log('✅ Database and tables initialized successfully');
+  await connection.end();
+  console.log('✅ Tables initialized successfully');
 }
-
-module.exports = { pool, initializeDatabase };
